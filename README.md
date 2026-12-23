@@ -129,6 +129,24 @@ endpoint with `mcp_server_id: browserbase`.
 | Real | `https://mcp.browserbase.com/mcp` | header `Authorization: Bearer ${BROWSERBASE_API_KEY}`, a project credential |
 | Mock | the `aauth-travel` example's `/mcp` | any bearer; it answers like the real server for recorded SFO⇄SYD searches, and lists the booking provider's flights for other routes |
 
+## Finding flights with the platform's browser
+
+`agents/browser.yaml` is a second, smaller agent that searches Google Flights
+with the platform's own `browser` tool: headless Chromium beside the task's
+sandbox. It needs no Slack, booking provider or Browserbase server, and it books
+nothing, so it is the quick way to try the browser. Start a task with the
+agent `browser` and ask, for example, "nonstop flights from SFO to JFK next
+Tuesday".
+
+`package.json#pi.browser` names the hosts it may open and asks for a recording,
+which the conversation page plays back where the project allows recording. The
+declaration belongs to the whole recipe, so the default agent's tasks also start
+with a browser, which it does not use.
+
+The browser is unreleased: the runtime must be built from the Recipes and JS SDK
+branches that carry it, and released versions of `introspection check` may
+reject the declaration.
+
 ## Run it
 
 The `aauth-travel` example sets your project up with the `introspection` CLI,
@@ -154,6 +172,7 @@ cd travel-agent && introspection runtimes create
 ```text
 .introspection/travel-agent.yaml   # the manifest Introspection discovers
 agents/agent.yaml                  # the runnable travel agent
+agents/browser.yaml                # finds flights with the platform's browser, books nothing
 extensions/booking.js              # search_offers, quote_flight, book_item and the mission tools: plain HTTPS calls
 policies/                          # Cedar rails: schema, travel rules, connector routes
 SYSTEM.md                          # the base system prompt

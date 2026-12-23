@@ -38,6 +38,14 @@
         ]
       }
     ],
+    "browser": {
+      "allowedDomains": [
+        "*.google.com",
+        "*.gstatic.com",
+        "*.googleusercontent.com"
+      ],
+      "recording": "full"
+    },
     "mcp": {
       "servers": [
         {
