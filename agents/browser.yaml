@@ -3,6 +3,8 @@ description: Finds flights on the open web with the platform's own browser. Book
 ai:
   model: anthropic/claude-sonnet-5-5
   thinking_level: low
+  decision:
+    model: typesafe/jev-latest
 tools:
   - today
   - browser

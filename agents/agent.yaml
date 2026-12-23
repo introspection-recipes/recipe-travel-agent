@@ -3,6 +3,8 @@ description: Flight Sector travel agent that books company travel for employees 
 ai:
   model: anthropic/claude-sonnet-5-5
   thinking_level: low
+  decision:
+    model: typesafe/jev-latest
 tools:
   - read
   - today
