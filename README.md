@@ -111,37 +111,24 @@ person: `level` is set by an organization owner on the traveller's member
 6. `complete_trip` proposes the trip done; the traveller accepts, and the
    mission ends.
 
-## Finding flights: Browserbase's MCP
+## Finding flights: the browser
 
-Flights are found on the open web, then quoted by the booking provider. The
-recipe declares Browserbase's hosted MCP in `package.json#pi.mcp` (`start`,
-`navigate`, `extract`, `observe`, `end`; never `act`), and the agent uses
-`start`, `navigate`, `extract` and `end` to read a Google Flights search.
-`quote_flight` then asks the booking provider for its own offer on the flight it
-picked, so the price proposed and booked is always the provider's signed fare,
-never the page's.
+Flights are found on the open web, then quoted by the booking provider. The agent
+reads a Google Flights search with the platform's `browser` tool, and `quote_flight`
+asks the booking provider for its own offer on the flight it picked, so the price
+proposed and booked is always the provider's signed fare, never the page's. When the
+browser is unavailable, the agent goes on with the booking provider's own list.
 
-The server is required, so a project binds it before a session starts: an `mcp`
-endpoint with `mcp_server_id: browserbase`.
+The recipe asks for a browser, not for a provider. The project chooses one under
+**Bindings → New Binding → Browser**: Introspection's own, or Browserbase with your key.
 
-| Binding | URL | Credential |
-| --- | --- | --- |
-| Real | `https://mcp.browserbase.com/mcp` | header `Authorization: Bearer ${BROWSERBASE_API_KEY}`, a project credential |
-| Mock | the `aauth-travel` example's `/mcp` | any bearer; it answers like the real server for recorded SFO⇄SYD searches, and lists the booking provider's flights for other routes |
-
-## Finding flights with the platform's browser
-
-`agents/browser.yaml` is a second, smaller agent that searches Google Flights
-with the platform's own `browser` tool: headless Chromium beside the task's
-sandbox. It needs no Slack, booking provider or Browserbase server, and it books
-nothing, so it is the quick way to try the browser. Start a task with the
-agent `browser` and ask, for example, "nonstop flights from SFO to JFK next
-Tuesday".
+`agents/browser.yaml` is a second, smaller agent that only searches. It needs no Slack
+or booking provider, so it is the quick way to try the browser. Start a task with the
+agent `browser` and ask, for example, "nonstop flights from SFO to JFK next Tuesday".
 
 `package.json#pi.browser` names the hosts it may open and asks for a recording,
-which the conversation page plays back where the project allows recording. The
-declaration belongs to the whole recipe, so the default agent's tasks also start
-with a browser, which it does not use.
+which the conversation page plays back where the project allows recording. Only
+Introspection's own browser is recorded; Browserbase keeps its own.
 
 The browser is unreleased: the runtime must be built from the Recipes and JS SDK
 branches that carry it, and released versions of `introspection check` may
@@ -172,7 +159,7 @@ cd travel-agent && introspection runtimes create
 ```text
 .introspection/travel-agent.yaml   # the manifest Introspection discovers
 agents/agent.yaml                  # the runnable travel agent
-agents/browser.yaml                # finds flights with the platform's browser, books nothing
+agents/browser.yaml                # only finds flights, books nothing
 extensions/booking.js              # search_offers, quote_flight, book_item and the mission tools: plain HTTPS calls
 policies/                          # Cedar rails: schema, travel rules, connector routes
 SYSTEM.md                          # the base system prompt

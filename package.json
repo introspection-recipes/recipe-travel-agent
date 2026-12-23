@@ -44,25 +44,6 @@
         "*.googleusercontent.com"
       ],
       "recording": "full"
-    },
-    "mcp": {
-      "servers": [
-        {
-          "id": "browserbase",
-          "required": true,
-          "discovery": "defer",
-          "tools": {
-            "include": [
-              "start",
-              "navigate",
-              "extract",
-              "observe",
-              "end"
-            ],
-            "exclude": []
-          }
-        }
-      ]
     }
   },
   "peerDependencies": {
