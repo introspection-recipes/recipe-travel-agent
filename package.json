@@ -30,7 +30,6 @@
     "channels": [
       {
         "provider": "slack",
-        "requireReply": true,
         "commands": [
           "reply",
           "send",
