@@ -126,9 +126,13 @@ The recipe asks for a browser, not for a provider. The project chooses one under
 or booking provider, so it is the quick way to try the browser. Start a task with the
 agent `browser` and ask, for example, "nonstop flights from SFO to JFK next Tuesday".
 
-`package.json#pi.browser` names the hosts it may open and asks for a recording,
-which the conversation page plays back where the project allows recording. Only
-Introspection's own browser is recorded; Browserbase keeps its own.
+`package.json#pi.browser` names the hosts it may open, and lets it use the websites
+the person has signed in to under **Settings → Connectors**, where the project allows
+it. It works signed out too. A browser that may hold someone's sign-in is never
+recorded.
+
+Only `agents/browser.yaml` sets `ai.decision`, which gives it the browser's `run`
+command and needs the project's TypeSafe connection. The booking agent works without one.
 
 The browser is unreleased: the runtime must be built from the Recipes and JS SDK
 branches that carry it, and released versions of `introspection check` may
