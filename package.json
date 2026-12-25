@@ -43,7 +43,8 @@
         "*.gstatic.com",
         "*.googleusercontent.com"
       ],
-      "profile": "optional"
+      "profile": "optional",
+      "recording": "full"
     }
   },
   "peerDependencies": {
