@@ -128,8 +128,9 @@ agent `browser` and ask, for example, "nonstop flights from SFO to JFK next Tues
 
 `package.json#pi.browser` names the hosts it may open, and lets it use the websites
 the person has signed in to under **Settings → Connectors**, where the project allows
-it. It works signed out too. A browser that may hold someone's sign-in is never
-recorded.
+it. It works signed out too. The browser is recorded where the project allows it, signed
+in or not, and anyone who can open the conversation can play it back. Set `recording`
+to `masked` to hide page text, or remove it to turn recording off.
 
 Only `agents/browser.yaml` sets `ai.decision`, which gives it the browser's `run`
 command and needs the project's TypeSafe connection. The booking agent works without one.
