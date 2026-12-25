@@ -9,17 +9,16 @@ importers:
   .:
     dependencies:
       '@introspection-ai/recipe-channel-slack':
-        specifier: '>=0.4.0'
-        version: 0.4.0
+        specifier: '>=0.8.0'
+        version: 0.8.0
 
 packages:
 
-  '@introspection-ai/recipe-channel-slack@0.4.0':
-    resolution: {integrity: sha512-503obuiKfHLibc5PTtABxOoQ2jjDp4vrIpROzjZ4hKRzYYjs0p0fUSO+s0r8elokwFN57/EpLugVxQUIxScuew==}
+  '@introspection-ai/recipe-channel-slack@0.8.0':
+    resolution: {integrity: sha512-d/P+HPBtUzZskom5bBMFDFTjh8Cl5Ie0F/vQ15fy0w7gSMkyRL7uH3/D4qZX6MgIuH1cZ5+3rMCA5ozPPVVJCQ==}
     engines: {node: '>=24'}
     peerDependencies:
-      '@earendil-works/pi-coding-agent': '>=0.86.1'
-      '@introspection-ai/recipes': ^0.26.0
+      '@earendil-works/pi-coding-agent': '>=1.1.0 <2.0.0'
       typebox: '*'
     peerDependenciesMeta:
       '@earendil-works/pi-coding-agent':
@@ -27,4 +26,4 @@ packages:
 
 snapshots:
 
-  '@introspection-ai/recipe-channel-slack@0.4.0': {}
+  '@introspection-ai/recipe-channel-slack@0.8.0': {}
