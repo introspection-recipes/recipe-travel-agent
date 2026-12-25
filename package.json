@@ -30,7 +30,6 @@
     "channels": [
       {
         "provider": "slack",
-        "requireReply": true,
         "commands": [
           "reply",
           "send",
@@ -38,24 +37,13 @@
         ]
       }
     ],
-    "mcp": {
-      "servers": [
-        {
-          "id": "browserbase",
-          "required": true,
-          "discovery": "defer",
-          "tools": {
-            "include": [
-              "start",
-              "navigate",
-              "extract",
-              "observe",
-              "end"
-            ],
-            "exclude": []
-          }
-        }
-      ]
+    "browser": {
+      "allowedDomains": [
+        "*.google.com",
+        "*.gstatic.com",
+        "*.googleusercontent.com"
+      ],
+      "profile": "optional"
     }
   },
   "peerDependencies": {

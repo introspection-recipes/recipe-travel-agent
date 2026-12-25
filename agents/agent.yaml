@@ -6,6 +6,7 @@ ai:
 tools:
   - read
   - today
+  - browser
   - search_offers
   - quote_flight
   - propose_trip
@@ -13,15 +14,6 @@ tools:
   - cancel_booking
   - complete_trip
   - channels
-mcp:
-  mode: tools
-  servers:
-    browserbase:
-      include:
-        - start
-        - navigate
-        - extract
-        - end
 skills: []
 subagents: []
 system_instructions:
